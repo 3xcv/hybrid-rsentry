@@ -482,7 +482,7 @@ def _live(report: Report) -> int:
             user=OPERATOR_UID, group=OPERATOR_GID,
         )
         sim_pid = sim.pid
-        report.check("Akira sim spawned as UID 1000", f"uid=1000",
+        report.check("Akira sim spawned as UID 1000", "uid=1000",
                      f"pid={sim_pid} uid={proc_uid(sim_pid)} comm=akira_locker",
                      proc_uid(sim_pid) == OPERATOR_UID)
 
@@ -525,7 +525,7 @@ def _live(report: Report) -> int:
             print("\n!!!! AUTONOMOUS RESPONSE NOT OBSERVED — diagnostics !!!!")
             print(f"  sim_pid={sim_pid} state={proc_state(sim_pid)} "
                   f"alive={sim_alive} rc={sim_rc}")
-            print(f"  iptables OUTPUT:\n    " +
+            print("  iptables OUTPUT:\n    " +
                   "\n    ".join(output_chain()) or "    (empty)")
             print("  agent log tail:")
             print("    " + "\n    ".join(log.splitlines()[-30:]))
@@ -533,7 +533,6 @@ def _live(report: Report) -> int:
         # ---- 6. ASSERT -------------------------------------------------------
         print("[6] ASSERT autonomous detection + containment")
         m = _ISO_RE.search(log)
-        iso_cgroup = m.group(1) if m else ""
         iso_pids = ({int(x) for x in m.group(2).replace(" ", "").split(",") if x}
                     if m else set())
 

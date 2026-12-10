@@ -67,7 +67,6 @@ import shutil
 import subprocess
 import sys
 import time
-from collections import defaultdict
 from pathlib import Path
 
 # Make the project importable when run directly (sudo strips PYTHONPATH).
@@ -546,7 +545,7 @@ def _live(report: Report) -> int:
                 "PASS" if all([d1, d2, d3, d4, cleanup_ok]) else "FAIL")
 
         # ---- CONTROL — benign sequential writer must trigger NOTHING ----------
-        print(f"\n[CONTROL] benign sequential writer (UID 1000, no rename)")
+        print("\n[CONTROL] benign sequential writer (UID 1000, no rename)")
         seed_sandbox(CONTROL_DIR, 0)  # empty, operator-owned dir to write into
         ctl = subprocess.Popen(
             [sys.executable, "-c", CONTROL_SRC, CONTROL_DIR],

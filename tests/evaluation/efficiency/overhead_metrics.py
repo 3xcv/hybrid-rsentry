@@ -31,7 +31,7 @@ import numpy as np
 
 from tests.evaluation.efficacy.metrics import WARMUP_PREFIX, completeness  # noqa: F401 (re-export)
 from tests.evaluation.efficiency.metrics import (
-    bootstrap_ci_median, percentiles, summary_stats,
+    bootstrap_ci_median, summary_stats,
 )
 
 NAN = float("nan")

@@ -13,7 +13,6 @@ Usage:
 from __future__ import annotations
 
 import json
-import math
 import sys
 from pathlib import Path
 from typing import List
@@ -22,7 +21,7 @@ _PROJECT_ROOT = Path(__file__).resolve().parents[3]
 if str(_PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(_PROJECT_ROOT))
 
-from tests.evaluation.conftest import RESULTS_DIR, read_trials
+from tests.evaluation.conftest import read_trials
 from tests.evaluation.corpus import malicious_samples
 from tests.evaluation.efficacy.report import _table, _fmt, _ci   # reuse renderers
 from tests.evaluation.efficiency import metrics

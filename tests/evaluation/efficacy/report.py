@@ -28,7 +28,7 @@ if str(_PROJECT_ROOT) not in sys.path:
 import json
 
 from tests.evaluation.conftest import RESULTS_DIR, TRIALS_RAW, read_trials
-from tests.evaluation.corpus import benign_workloads, malicious_samples
+from tests.evaluation.corpus import malicious_samples
 from tests.evaluation.efficacy import metrics
 
 WARMUP_PREFIX = metrics.WARMUP_PREFIX

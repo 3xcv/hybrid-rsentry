@@ -154,7 +154,7 @@ def main():
     entry = [x for x in M.malicious_plan(1) if x["family"] == family][0]
     wl = M.build_workload(entry)
     restart_id = uuid.uuid4().hex[:12]
-    baseline_chain = H._output_chain()
+    H._output_chain()
 
     agent = wl_proc = stub = ts_path = symlink_path = log_path = None
     try:

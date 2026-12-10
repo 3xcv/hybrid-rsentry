@@ -18,14 +18,13 @@ from the efficacy axis (not reinvented).
 """
 from __future__ import annotations
 
-import math
 from collections import defaultdict
 from typing import Dict, List, Optional, Tuple
 
 import numpy as np
 
 from tests.evaluation.efficacy.metrics import (  # reuse — do not reinvent
-    WARMUP_PREFIX, _plan_trials, completeness,
+    _plan_trials,
 )
 
 # Stage ladder (design §2). MTTD/MTTR/total are the lifecycle metrics; the four

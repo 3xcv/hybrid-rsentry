@@ -2011,7 +2011,6 @@ def _selftest() -> int:
     # the per-PID rate limiter, otherwise a fast attacker (>RATE_LIMIT writes/ms —
     # the real ransomware signature) trips __rate_limited and its writes never
     # reach the non-sequential counter, so Defense #1 never fires on a live attack.
-    import inspect as _inspect_ord
     _vfs = build_bpf(enforce=True, lsm=True)
     _vfs_body = _vfs[_vfs.index("int kprobe__vfs_write"):_vfs.index("// ── Execve handler")]
     _i_offset = _vfs_body.index("write_offset.lookup")        # cheap counter

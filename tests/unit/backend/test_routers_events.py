@@ -8,7 +8,7 @@ from datetime import datetime, timezone
 import pytest
 from sqlalchemy import select
 
-from backend.models.schemas import Host, Alert, Event, Severity, EventType
+from backend.models.schemas import Host, Alert, Severity
 
 
 def _payload(**over):
