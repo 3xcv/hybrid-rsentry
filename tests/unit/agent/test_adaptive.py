@@ -94,7 +94,6 @@ class TestMarkovGate:
 
         started_targets = []
 
-        original_start = threading.Thread.start
 
         def _capture_start(self_thread):
             started_targets.append(getattr(self_thread, '_target', None))
@@ -103,7 +102,6 @@ class TestMarkovGate:
             with patch('agent.monitor.Monitor._run_ebpf', return_value=None):
                 with patch('agent.monitor.Monitor._heartbeat_loop', return_value=None):
                     with patch('agent.monitor._validate_watch_path', return_value=None):
-                        import signal as _sig
                         with patch('signal.signal'):
                             from agent.monitor import Monitor
                             m = Monitor.__new__(Monitor)

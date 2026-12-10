@@ -625,7 +625,7 @@ def _live(report: Report) -> int:
                   f"alive={locker_alive} rc={locker_rc}")
             print(f"  target on disk: exists={target.exists()} "
                   f"locked_exists={(Path(str(target)+RANSOM_EXT)).exists()}")
-            print(f"  iptables OUTPUT:\n    " +
+            print("  iptables OUTPUT:\n    " +
                   "\n    ".join(output_chain()) or "    (empty)")
             print("  agent log tail:")
             print("    " + "\n    ".join(log.splitlines()[-30:]))

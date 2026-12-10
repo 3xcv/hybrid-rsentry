@@ -579,7 +579,7 @@ def _live(report: Report) -> int:
             print("\n!!!! AUTONOMOUS RESPONSE NOT OBSERVED — diagnostics !!!!")
             print(f"  sim_pid={sim_pid} state={proc_state(sim_pid)} "
                   f"alive={sim_alive} rc={sim_rc}")
-            print(f"  iptables OUTPUT:\n    " +
+            print("  iptables OUTPUT:\n    " +
                   "\n    ".join(output_chain()) or "    (empty)")
             print(f"  captured events for sim: {captured_events_for(sim_pid)}")
             print("  agent log tail:")
@@ -588,7 +588,6 @@ def _live(report: Report) -> int:
         # ---- 6. ASSERT -------------------------------------------------------
         print("[6] ASSERT autonomous detection + containment")
         m = _ISO_RE.search(log)
-        iso_cgroup = m.group(1) if m else ""
         iso_pids = ({int(x) for x in m.group(2).replace(" ", "").split(",") if x}
                     if m else set())
 

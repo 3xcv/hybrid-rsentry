@@ -86,7 +86,7 @@ def run_all(args: argparse.Namespace) -> int:
         print(f"  traversal : {args.traversal}")
         print(f"  max_files : {args.max_files or 'unlimited'}")
         print(f"  delay     : {args.delay if args.delay is not None else 'profile default'}s/file")
-        print(f"  subprocess: isolated PID — eBPF sees this as a fresh process")
+        print("  subprocess: isolated PID — eBPF sees this as a fresh process")
         print(_SEP2)
 
         cmd = [python, "-m", module,
@@ -126,8 +126,8 @@ def run_all(args: argparse.Namespace) -> int:
     print(f"  Total wall time : {total_elapsed}s")
     print(f"  Families run    : {len(results)}/{len(_FAMILY_MODULES)}")
     print(f"  All passed      : {'YES' if all(r['ok'] for r in results) else 'NO'}")
-    print(f"\n  NOTE: 'errors' in per-family output = renames blocked by eBPF LSM")
-    print(f"        (EPERM after velocity threshold = detection SUCCESS, not a bug)")
+    print("\n  NOTE: 'errors' in per-family output = renames blocked by eBPF LSM")
+    print("        (EPERM after velocity threshold = detection SUCCESS, not a bug)")
     print(_SEP + "\n")
 
     return 0 if all(r["ok"] for r in results) else 1

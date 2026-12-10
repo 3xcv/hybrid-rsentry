@@ -11,7 +11,6 @@ regression (linear vs lower vs nearest) is caught, not hidden behind loose '>'.
 from __future__ import annotations
 
 import math
-from typing import List
 
 from tests.evaluation.efficiency import metrics
 

@@ -8,14 +8,11 @@ import signal
 import subprocess
 
 import psutil
-import pytest
 
-from agent import containment
 from agent.containment import (
     ContainmentResult, _sigstop, _sigkill, _get_descendants,
     _freeze_tree, _kill_tree, _capture_evidence,
-    _cgroup_network_isolate, _move_into_cgroup, _agent_protected_pids,
-    release_network_isolation, contain, dry_run_contain,
+    _cgroup_network_isolate, release_network_isolation, contain, dry_run_contain,
 )
 
 
@@ -256,7 +253,7 @@ class TestSiblingNotIsolatedRegression:
         moved: list[int] = []
         mocker.patch("agent.containment._move_into_cgroup",
                      side_effect=lambda d, pids: (moved.extend(pids), pids)[1])
-        run = mocker.patch("agent.containment.subprocess.run")
+        mocker.patch("agent.containment.subprocess.run")
 
         iso = _cgroup_network_isolate(malicious_pid, [malicious_child])
         assert iso is not None

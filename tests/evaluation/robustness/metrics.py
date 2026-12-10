@@ -29,7 +29,7 @@ from typing import Dict, List, Sequence, Tuple, Union
 from scipy.stats import binomtest
 
 from tests.evaluation.efficacy.metrics import (  # reuse — do not reinvent
-    WARMUP_PREFIX, _plan_trials, wilson_ci,
+    _plan_trials, wilson_ci,
 )
 
 BEHAVIORAL_LAYERS = ("rename", "write_offset", "entropy", "canary")

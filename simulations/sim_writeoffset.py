@@ -83,10 +83,9 @@ from __future__ import annotations
 
 import argparse
 import os
-import sys
 import time
 from pathlib import Path
-from typing import List, Optional, Tuple
+from typing import Optional, Tuple
 
 from simulations.sim_common import (
     ATTACKER_PID, ATTACKER_PPID, DefenseResult, EvalTimestampWriter, Sandbox,
@@ -259,7 +258,6 @@ def validate_defense(target: str) -> int:
         )
         wo_evt = None
         fired_at = None
-        last_end = FILE_SIZE
         for i, off in enumerate(NONSEQ_OFFSETS):
             with open(p, "r+b") as fh:
                 fh.seek(off)
@@ -273,7 +271,6 @@ def validate_defense(target: str) -> int:
             if r is not None and wo_evt is None:
                 wo_evt = r
                 fired_at = i + 1            # 1-based count of non-seq writes
-            last_end = off + BLOCK
         write_offset_fired = (
             wo_evt is not None
             and wo_evt.get("event_type") == "SILENT_ENCRYPTION"
